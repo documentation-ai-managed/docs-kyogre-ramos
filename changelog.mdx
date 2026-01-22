@@ -1,0 +1,129 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, new features, and improvements in Kyogre Ramos.
+---
+
+## Recent Releases
+
+Kyogre Ramos releases follow semantic versioning. You receive updates automatically if using the hosted service at `https://dashboard.example.com`. Check the version in your dashboard settings.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or join the Discord community to get notified about new releases.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Upgrade Guide" icon="rocket" href="/quickstart">
+    Follow these steps to upgrade your installation.
+  </Card>
+  <Card title="Migration Help" icon="help-circle" href="/authentication#migration">
+    Resolve breaking changes quickly.
+  </Card>
+  <Card title="Report Issues" icon="bug" href="https://github.com/example/kyogre-ramos/issues" target="_blank">
+    Found a bug? Help us fix it.
+  </Card>
+</Columns>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time dashboard analytics with live charts.
+- Introduced webhook support for custom integrations at `https://your-webhook-url.com/webhook`.
+
+## Improvements
+
+- Enhanced API performance by `>30%` on endpoints like `https://api.example.com/v1/users`.
+- Better error messages with detailed codes.
+
+## Bug Fixes
+
+- Fixed authentication token refresh loop.
+- Resolved dashboard loading issues on slow networks.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Customizable themes including brand color `#3B82F6`.
+- API rate limiting configuration via dashboard.
+
+## Bug Fixes
+
+- Patched security vulnerability in token validation (CVE-2024-XXXX).
+- Fixed export to CSV failing for large datasets.
+
+<Expandable title="Migration Guide" default-open="true">
+  Update your client code to use the new auth endpoint:
+
+  <CodeGroup tabs="JavaScript,Python">
+  ````javascript
+  const response = await fetch('https://api.example.com/v1/auth/refresh', {
+    headers: { Authorization: `Bearer ${YOUR_TOKEN}` }
+  });
+  ````
+  ````python
+  import requests
+  response = requests.post('https://api.example.com/v1/auth/refresh',
+                          headers={'Authorization': f'Bearer {YOUR_TOKEN}'})
+  ````
+  </CodeGroup>
+</Expandable>
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Removed legacy `v0` API endpoints. Migrate to `https://api.example.com/v1`.
+- Default rate limit changed from unlimited to `100 requests/minute`.
+
+## New Features
+
+- Core authentication system with JWT tokens.
+- User management dashboard at `https://dashboard.example.com/users`.
+
+## Migration Steps
+
+<Steps>
+  <Step title="Update Dependencies" icon="package">
+    Run the upgrade command for your platform.
+    
+    <Tabs>
+      <Tab title="npm" icon="package">
+      ````bash
+      npm update kyogre-ramos@latest
+      ````
+      </Tab>
+      <Tab title="Python" icon="code">
+      ````bash
+      pip install --upgrade kyogre-ramos
+      ````
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Replace Endpoints" icon="settings">
+    Search your codebase for `v0` and update to `v1`.
+  </Step>
+  <Step title="Test Authentication" icon="shield">
+    Verify tokens work with `<ParamField header="Authorization" param-type="string" required="true">Bearer YOUR_TOKEN</ParamField>`.
+  </Step>
+</Steps>
+
+</Update>
+
+## Staying Updated
+
+You can track changes via the GitHub releases page. For self-hosted setups, pin versions in your `package.json` or `requirements.txt`.
+
+| Version | Date       | Type          | Changes |
+|---------|------------|---------------|---------|
+| v1.2.0  | 2024-10-15 | Feature       | Analytics, webhooks |
+| v1.1.0  | 2024-09-20 | Bugfix        | Security patch |
+| v1.0.0  | 2024-08-10 | Breaking      | API v1 migration |
+
+<Callout kind="tip">
+  Always back up your data before upgrading. Test in staging first.
+</Callout>

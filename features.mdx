@@ -1,0 +1,159 @@
+---
+title: Core Features
+description: Dive into the essential features of Kyogre Ramos that enable seamless collaboration and productivity.
+---
+
+## Overview
+
+Kyogre Ramos provides powerful tools for team productivity. You create tasks, collaborate in real-time, generate reports, and customize workflows to fit your needs. These core features streamline your daily operations.
+
+<Columns cols={3}>
+  <Card title="Task Creation" icon="plus" href="#task-creation">
+    Assign tasks quickly with rich details and deadlines.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration">
+    Communicate effectively with comments and mentions.
+  </Card>
+  <Card title="Reporting" icon="bar-chart-3" href="#reporting">
+    Visualize progress through interactive dashboards.
+  </Card>
+</Columns>
+
+## Task Creation and Assignment
+
+You start by creating tasks directly from the dashboard or via API. Each task supports assignees, priorities, due dates, and labels.
+
+<Steps>
+  <Step title="Create Task" icon="plus">
+    Navigate to the dashboard and click "New Task".
+
+    ```javascript
+    const task = await kyogre.createTask({
+      title: "Review Q3 Budget",
+      assigneeId: "user-123",
+      dueDate: "2024-12-31"
+    });
+    ```
+  </Step>
+  <Step title="Assign and Notify" icon="user-check">
+    Select team members and add descriptions.
+
+    <Callout kind="tip">
+      Use `@mentions` in descriptions to notify assignees instantly.
+    </Callout>
+  </Step>
+  <Step title="Set Priority" icon="flag">
+    Choose from low, medium, high, or urgent.
+  </Step>
+</Steps>
+
+<ParamField path="tasks" param-type="POST" required="true">
+  Endpoint to create new tasks.
+</ParamField>
+
+## Team Collaboration Tools
+
+Kyogre Ramos excels in real-time collaboration. You comment on tasks, mention teammates, and share updates seamlessly.
+
+<Tabs>
+  <Tab title="Comments" icon="message-circle">
+    Add threaded comments to tasks for discussions.
+
+    ```javascript
+    await kyogre.addComment("task-456", {
+      body: "Updated design attached.",
+      attachments: ["design-v2.pdf"]
+    });
+    ```
+
+    Leave blank lines around code for proper parsing.
+  </Tab>
+  <Tab title="Mentions" icon="at-sign">
+    Notify users with `@username` in comments or descriptions.
+
+    <Callout kind="info">
+      Mentions trigger email and in-app notifications.
+    </Callout>
+  </Tab>
+  <Tab title="File Sharing" icon="upload">
+    Upload files up to 50MB per task.
+  </Tab>
+</Tabs>
+
+## Reporting and Analytics Dashboards
+
+Access interactive dashboards to track team performance. You view metrics like completion rates and bottlenecks.
+
+| Metric | Description | Target |
+|--------|-------------|--------|
+| Task Completion | Percentage of tasks done on time | `>90%` |
+| Average Cycle Time | Days from start to completion | `<5 days` |
+| Assignee Workload | Tasks per team member | `<10` |
+
+```javascript
+const report = await kyogre.getAnalytics({
+  period: "last_30_days",
+  teamId: "team-789"
+});
+console.log(report.completionRate); // e.g., 92.5
+```
+
+```mermaid
+graph LR
+    A[Tasks Created] --> B[In Progress]
+    B --> C[Completed]
+    C --> D[Dashboard]
+    D --> E[Export Report]
+```
+
+## Customization Options
+
+Tailor Kyogre Ramos to your workflow with flexible settings.
+
+<ExpandableGroup>
+  <Expandable title="Workflow Automation" default-open="true">
+    Set up rules like auto-assign based on labels.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      kyogre.createRule({
+        trigger: "label:urgent",
+        action: "assign:manager"
+      });
+      ```
+      ```python
+      kyogre.create_rule(
+        trigger="label:urgent",
+        action="assign:manager"
+      )
+      ```
+    </CodeGroup>
+  </Expandable>
+  <Expandable title="Custom Fields">
+    Add fields like "Budget" or "Client Name".
+
+    <ParamField body="customFields.budget" param-type="number" required="false">
+      Track expenses per task.
+    </ParamField>
+  </Expandable>
+  <Expandable title="Integrations">
+    Connect to tools like Slack or GitHub.
+  </Expandable>
+</ExpandableGroup>
+
+## Next Steps
+
+Explore these features hands-on.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up in minutes.
+  </Card>
+  <Card title="API Reference" icon="code" href="/authentication">
+    Integrate programmatically.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  Ready to boost productivity? Create your first task today.
+</Callout>
